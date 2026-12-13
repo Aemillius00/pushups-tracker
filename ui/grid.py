@@ -40,3 +40,17 @@ class BrickGrid:
 
     def paint(self, brick):
         brick.bgcolor = FILLED_COLOR
+
+    def get_filled(self):
+        filled = []
+        for r, row in enumerate(self.all_rows):
+            for c, brick in enumerate(row.controls):
+                if not self.is_empty(brick):
+                    filled.append([r, c])
+        return filled
+
+    def set_filled(self, coords):
+        for r, c in coords:
+            if 0 <= r < len(self.all_rows) and 0 <= c < len(self.all_rows[r].controls):
+                brick = self.all_rows[r].controls[c]
+                self.paint(brick)

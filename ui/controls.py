@@ -3,7 +3,7 @@ from config import TASK_TITLE
 
 
 class TopPanel:
-    def __init__(self, initial_coins, on_add_click, on_clear_click):
+    def __init__(self, initial_coins, on_add_click, on_clear_click, on_bg_click):
         task_name = ft.Text(
             TASK_TITLE,
             size=20,
@@ -38,8 +38,13 @@ class TopPanel:
             on_click=on_clear_click,
         )
 
+        bg_button = ft.Button(
+            content="Выбрать фон",
+            on_click=on_bg_click,
+        )
+
         self.view = ft.Column(
-            controls=[task_name, self.coins_text, clear_button, input_row],
+            controls=[task_name, self.coins_text, clear_button, input_row, bg_button],
             horizontal_alignment=ft.CrossAxisAlignment.CENTER,
         )
 

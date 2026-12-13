@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 .flet/
 build/
+progress.json
+background.img
