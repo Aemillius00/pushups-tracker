@@ -8,7 +8,7 @@ def set_page_background(page: ft.Page, image_bytes: bytes | None) -> None:
             image=ft.DecorationImage(
                 src=image_bytes,
                 fit=ft.BoxFit.COVER,
-                opacity=0.4,  # можно менять от 0.1 до 1.0
+                opacity=0.4,
             )
         )
     else:

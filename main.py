@@ -1,10 +1,10 @@
 import flet as ft
 from logic import CoinsManager
-from storage import load_progress, save_progress
-from ui.controls import TopPanel
-from ui.grid import BrickGrid
 from storage import load_progress, save_progress, save_background, load_background
 from ui.background import set_page_background
+from ui.controls import TopPanel
+from ui.grid import BrickGrid
+from ui.notifications import NotificationService
 
 
 def main(page: ft.Page):
@@ -14,6 +14,8 @@ def main(page: ft.Page):
     picker = ft.FilePicker()
     page.services.append(picker)
     set_page_background(page, load_background())
+
+    notifier = NotificationService(page)
 
     saved = load_progress()
     manager = CoinsManager(start_coins=saved["coins"])
@@ -48,11 +50,18 @@ def main(page: ft.Page):
             save_background(files[0].bytes)
             set_page_background(page, files[0].bytes)
 
+    async def send_test_notify(e):
+        await notifier.send(
+            title="Отжимания",
+            body=f"В копилке {manager.coins} монет! Самое время закрасить клетки.",
+        )
+
     panel = TopPanel(
         initial_coins=manager.coins,
         on_add_click=add_coins,
         on_clear_click=clear_table,
-        on_bg_click=pick_background
+        on_bg_click=pick_background,
+        on_notify_click=send_test_notify,
     )
     grid = BrickGrid(on_brick_click=toggle_brick)
 

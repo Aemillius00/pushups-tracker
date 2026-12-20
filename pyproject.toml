@@ -1,0 +1,7 @@
+[project]
+name = "pushups-tracker"
+version = "0.1.0"
+dependencies = [
+    "flet>=1.1.0",
+    "flet-notifications",
+]
